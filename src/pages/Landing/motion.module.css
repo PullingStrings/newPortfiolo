@@ -453,3 +453,43 @@
   object-position: 50% 65%;
   filter: none;
 }
+
+/* Dreamzone / floating foil installation. Carry the hero's paper material into
+ * the first exhibit without changing the existing project layout or reveal. */
+.project-row--canonical.project-row--dreamzone {
+  isolation: isolate;
+}
+.project-row--canonical.project-row--dreamzone::before,
+.project-row--canonical.project-row--dreamzone::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+.project-row--canonical.project-row--dreamzone::before {
+  background:
+    url('/textures/hero-relief-static.svg') center / cover no-repeat,
+    radial-gradient(ellipse at 26% 20%, #faf7ef, transparent 76%),
+    var(--paper);
+}
+.project-row--canonical.project-row--dreamzone::after {
+  background: url('/textures/paper-grain.svg') repeat;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+.project-row--canonical.project-row--dreamzone .project-row__number canvas {
+  filter: drop-shadow(18px 26px 15px rgba(67, 37, 15, 0.18));
+}
+.project-row--canonical.project-row--dreamzone .project-row__media-reveal {
+  box-shadow: inset 0 0 0 2px #181818;
+}
+@media (forced-colors: active) {
+  .project-row--canonical.project-row--dreamzone::before,
+  .project-row--canonical.project-row--dreamzone::after {
+    display: none;
+  }
+}
