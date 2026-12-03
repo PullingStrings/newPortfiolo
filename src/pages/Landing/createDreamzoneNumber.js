@@ -1,5 +1,3 @@
-// Dreamzone: solid, matte orange numeral, scrubbed by the existing GSAP timeline.
-// Hand-shaped condensed outlines preserve the editorial silhouette without a font download.
 function numeralShapes(THREE) {
   const zero = new THREE.Shape();
   zero.moveTo(-0.36, -0.5);
@@ -11,21 +9,22 @@ function numeralShapes(THREE) {
   zero.bezierCurveTo(-0.17, -0.39, -0.23, -0.5, -0.36, -0.5);
   const hole = new THREE.Path();
   hole.moveTo(-0.36, -0.385);
-  hole.bezierCurveTo(-0.31, -0.385, -0.30, -0.33, -0.30, -0.23);
-  hole.lineTo(-0.30, 0.23);
-  hole.bezierCurveTo(-0.30, 0.33, -0.31, 0.385, -0.36, 0.385);
+  hole.bezierCurveTo(-0.31, -0.385, -0.3, -0.33, -0.3, -0.23);
+  hole.lineTo(-0.3, 0.23);
+  hole.bezierCurveTo(-0.3, 0.33, -0.31, 0.385, -0.36, 0.385);
   hole.bezierCurveTo(-0.41, 0.385, -0.42, 0.33, -0.42, 0.23);
   hole.lineTo(-0.42, -0.23);
   hole.bezierCurveTo(-0.42, -0.33, -0.41, -0.385, -0.36, -0.385);
   zero.holes.push(hole);
+
   const one = new THREE.Shape();
   one.moveTo(-0.06, 0.27);
-  one.quadraticCurveTo(0.10, 0.32, 0.19, 0.49);
+  one.quadraticCurveTo(0.1, 0.32, 0.19, 0.49);
   one.lineTo(0.32, 0.49);
   one.lineTo(0.32, -0.49);
   one.lineTo(0.19, -0.49);
-  one.lineTo(0.19, 0.30);
-  one.quadraticCurveTo(0.07, 0.20, -0.06, 0.16);
+  one.lineTo(0.19, 0.3);
+  one.quadraticCurveTo(0.07, 0.2, -0.06, 0.16);
   one.closePath();
   return [zero, one];
 }
@@ -35,7 +34,7 @@ export function createDreamzoneNumber(element) {
   if (!text) return { setAngle() {}, dispose() {} };
 
   let disposed = false;
-  let renderer, geometry, front, sides, observer, canvas, mesh, scene, camera;
+  let renderer, geometry, material, observer, canvas, mesh, scene, camera;
   let ready = false;
   let angle = 0;
   const showText = () => {
@@ -45,7 +44,7 @@ export function createDreamzoneNumber(element) {
   const render = () => {
     if (!ready || disposed) return;
     try {
-      mesh.rotation.y = angle;
+      mesh.rotation.set(0, angle + Math.PI / 4, Math.PI / -8, 'ZYX');
       renderer.render(scene, camera);
       canvas.style.visibility = 'visible';
       text.style.visibility = 'hidden';
@@ -59,8 +58,7 @@ export function createDreamzoneNumber(element) {
     showText();
     observer?.disconnect();
     geometry?.dispose();
-    front?.dispose();
-    sides?.dispose();
+    material?.dispose();
     renderer?.dispose();
     canvas?.remove();
   };
@@ -76,7 +74,8 @@ export function createDreamzoneNumber(element) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       canvas = renderer.domElement;
       canvas.setAttribute('aria-hidden', 'true');
-      canvas.style.cssText = 'position:absolute;pointer-events:none;visibility:hidden;max-width:none;';
+      canvas.style.cssText =
+        'position:absolute;pointer-events:none;visibility:hidden;max-width:none;';
       element.appendChild(canvas);
       canvas.addEventListener('webglcontextlost', (event) => {
         event.preventDefault();
@@ -87,43 +86,32 @@ export function createDreamzoneNumber(element) {
       camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
       camera.position.z = 10;
 
-      // A real mesh with a hollow zero, front/back caps and continuous sidewalls.
-      geometry = new THREE.ExtrudeGeometry(numeralShapes(THREE), {
+      const extrusion = new THREE.ExtrudeGeometry(numeralShapes(THREE), {
         depth: 0.16,
-        bevelEnabled: true,
-        bevelSize: 0.006,
-        bevelThickness: 0.006,
-        bevelSegments: 2,
+        bevelEnabled: false,
         curveSegments: 24,
-        steps: 1,
       });
+      geometry = new THREE.EdgesGeometry(extrusion, 15);
+      extrusion.dispose();
       geometry.center();
       geometry.computeBoundingBox();
       const bounds = geometry.boundingBox.getSize(new THREE.Vector3());
-      const color = getComputedStyle(element).color;
-      front = new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0 });
-      sides = new THREE.MeshStandardMaterial({ color: '#cf370b', roughness: 0.92, metalness: 0 });
-      mesh = new THREE.Mesh(geometry, [front, sides]);
+      material = new THREE.LineBasicMaterial({
+        color: getComputedStyle(element).color,
+      });
+      mesh = new THREE.LineSegments(geometry, material);
       scene.add(mesh);
-      scene.add(new THREE.HemisphereLight(0xfff4e8, 0x9a5030, 2.0));
-      const key = new THREE.DirectionalLight(0xfff9f0, 2.0);
-      key.position.set(-3, 4, 5);
-      scene.add(key);
-      const fill = new THREE.DirectionalLight(0xffffff, 0.65);
-      fill.position.set(4, 0, -4);
-      scene.add(fill);
 
       const resize = () => {
         if (disposed) return;
         const width = element.offsetWidth;
         const height = element.offsetHeight;
         if (!width || !height) return;
-        const pad = Math.ceil(Math.max(width, height) * 0.16);
+        const pad = Math.ceil(height / 2);
         const w = width + pad * 2;
         const h = height + pad * 2;
-        const scaleX = width / bounds.x;
         const scaleY = height / bounds.y;
-        mesh.scale.set(scaleX, scaleY, scaleY);
+        mesh.scale.setScalar(scaleY);
         // World units use CSS pixels, with enough depth clearance for the full turn.
         camera.left = -w / 2;
         camera.right = w / 2;
@@ -134,8 +122,10 @@ export function createDreamzoneNumber(element) {
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
         Object.assign(canvas.style, {
-          left: -pad + 'px', top: -pad + 'px',
-          width: w + 'px', height: h + 'px',
+          left: -pad + 'px',
+          top: -pad + 'px',
+          width: w + 'px',
+          height: h + 'px',
         });
         ready = true;
         render();

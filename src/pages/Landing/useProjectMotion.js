@@ -1,9 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect } from 'react';
+import { createDreamzoneNumber } from './createDreamzoneNumber';
 import styles from './landing.module.css';
 import motionStyles from './motion.module.css';
-import { createDreamzoneNumber } from './createDreamzoneNumber';
 
 const selector = (name) => `.${styles[name] ?? motionStyles[name]}`;
 
@@ -234,12 +234,16 @@ function dreamzoneMotion({
       },
       0.6,
     )
-    .to(turn, {
-      angle: -Math.PI * 2,
-      duration: 0.82,
-      ease: 'none',
-      onUpdate: () => artworkNumber.setAngle(turn.angle),
-    }, 0.08);
+    .to(
+      turn,
+      {
+        angle: -Math.PI * 2,
+        duration: 0.82,
+        ease: 'none',
+        onUpdate: () => artworkNumber.setAngle(turn.angle),
+      },
+      0.08,
+    );
 
   return () => {
     tl.kill();
