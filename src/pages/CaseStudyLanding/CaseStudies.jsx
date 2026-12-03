@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
 import { featuredProjectsById } from '@/data/homepage';
 import { createClassNames } from '@/utils/cssModules';
+import { Link } from 'react-router-dom';
 import styles from './case-studies.module.css';
 
 const css = createClassNames(styles);
@@ -59,7 +59,7 @@ export default function CaseStudies() {
         <Link className={css('dz-index__item')} to={finance.caseStudyPath}>
           <span className={css('dz-index__number')}>{finance.index}</span>
           <img
-            src="/projects/offers-finance/vw-offers-model-selection-2026-11-10.png"
+            src="/projects/offers-finance/offers-finance.webp"
             alt="Volkswagen Offers & Finance model-selection interface"
             width="960"
             height="546"

@@ -31,7 +31,7 @@ export const projects = [
       study: 'dreamzone-v2',
     },
     media: {
-      src: '/projects/dreamzone/cover.png',
+      src: '/projects/dreamzone/dreamzone.webp',
       alt:
         'A montage of Volkswagen Dreamzone experiences for ' +
         'ID. Cross, ID. Polo and GTI 50',
@@ -68,7 +68,7 @@ export const projects = [
       study: 'finance-v1',
     },
     media: {
-      src: '/projects/offers-finance/cover.png',
+      src: '/projects/offers-finance/offers-finance.webp',
       alt: 'Volkswagen New Car Finance Offers model-selection journey',
       label: 'OFFERS / FINANCE / COMPARE',
       loading: 'lazy',
@@ -99,7 +99,7 @@ export const projects = [
       study: 'contact',
     },
     media: {
-      src: '/contact-us.png',
+      src: '/projects/samsung-contact/samsung-contact.webp',
       alt:
         'Samsung Contact Us support journey with product ' +
         'and contact option tiles',
@@ -136,7 +136,7 @@ export const projects = [
       study: 'repair-v2',
     },
     media: {
-      src: '/projects/samsung-repair/vendor-map.png',
+      src: '/projects/samsung-repair/samsung-repair.webp',
       alt:
         'Samsung repair booking map showing nearby repair ' +
         'vendors and booking availability',
