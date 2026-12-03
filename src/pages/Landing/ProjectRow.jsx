@@ -137,7 +137,11 @@ export default function ProjectRow({ project }) {
             data-testid="project-number"
             aria-hidden="true"
           >
-            {project.index}
+            {project.id === 'dreamzone' ? (
+              <span data-number-text>{project.index}</span>
+            ) : (
+              project.index
+            )}
           </div>
           <ProjectMedia project={project} showGhost={showGhost} />
           <SupportingMedia project={project} />

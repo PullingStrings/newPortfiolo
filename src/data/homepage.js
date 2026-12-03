@@ -31,14 +31,12 @@ export const projects = [
       study: 'dreamzone-v2',
     },
     media: {
-      src: '/projects/dreamzone/cover.png',
-      alt:
-        'A montage of Volkswagen Dreamzone experiences for ' +
-        'ID. Cross, ID. Polo and GTI 50',
-      label: 'GTI 50 / DREAMZONE',
+      src: '/projects/dreamzone/id-polo-gallery.jpeg',
+      alt: 'Blue electric Volkswagen ID. Polo in the Dreamzone campaign',
+      label: 'ID. POLO / DREAMZONE',
       loading: 'eager',
-      width: 1397,
-      height: 785,
+      width: 960,
+      height: 656,
     },
   },
   {

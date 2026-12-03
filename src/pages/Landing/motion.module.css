@@ -442,3 +442,14 @@
     display: none;
   }
 }
+
+/* Dreamzone experiment: one confident campaign image, no montage overlay. */
+.project-row--canonical.project-row--dreamzone .project-row__media::after {
+  display: none;
+}
+
+.project-row--canonical.project-row--dreamzone .project-row__media-reveal > img {
+  transform: none;
+  object-position: 50% 65%;
+  filter: none;
+}

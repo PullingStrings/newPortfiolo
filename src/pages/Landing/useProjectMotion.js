@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect } from 'react';
 import styles from './landing.module.css';
 import motionStyles from './motion.module.css';
+import { createDreamzoneNumber } from './createDreamzoneNumber';
 
 const selector = (name) => `.${styles[name] ?? motionStyles[name]}`;
 
@@ -183,6 +184,9 @@ function dreamzoneMotion({
     ? root
     : q(selector('project-row__pin'))[0];
   const origin = '58% 46%';
+  const artworkNumber = createDreamzoneNumber(number[0]);
+  const turn = { angle: Math.PI * 0.36 };
+  artworkNumber.setAngle(turn.angle);
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -229,9 +233,18 @@ function dreamzoneMotion({
         ease: 'power2.out',
       },
       0.6,
-    );
+    )
+    .to(turn, {
+      angle: 0,
+      duration: 0.3,
+      ease: 'power2.inOut',
+      onUpdate: () => artworkNumber.setAngle(turn.angle),
+    }, 0.6);
 
-  return () => tl.kill();
+  return () => {
+    tl.kill();
+    artworkNumber.dispose();
+  };
 }
 
 function contactMotion({
