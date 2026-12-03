@@ -3,7 +3,7 @@ import { createClassNames } from '@/utils/cssModules';
 import sharedStyles from '../../CaseStudyLanding/case-studies.module.css';
 import styles from './samsung-contact.module.css';
 
-const screenshot = '/contact-us.png';
+const screenshot = '/projects/samsung-contact/contact-us.png';
 
 const css = createClassNames(sharedStyles, styles);
 
