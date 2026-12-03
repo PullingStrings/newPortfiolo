@@ -1,24 +1,49 @@
-// The DOM numeral remains the source of truth and the fallback.
-// A transparent Three.js plane uses the same font, colour and sizing.
+// Dreamzone: solid, matte orange numeral, scrubbed by the existing GSAP timeline.
+// Hand-shaped condensed outlines preserve the editorial silhouette without a font download.
+function numeralShapes(THREE) {
+  const zero = new THREE.Shape();
+  zero.moveTo(-0.36, -0.5);
+  zero.bezierCurveTo(-0.49, -0.5, -0.55, -0.39, -0.55, -0.23);
+  zero.lineTo(-0.55, 0.23);
+  zero.bezierCurveTo(-0.55, 0.39, -0.49, 0.5, -0.36, 0.5);
+  zero.bezierCurveTo(-0.23, 0.5, -0.17, 0.39, -0.17, 0.23);
+  zero.lineTo(-0.17, -0.23);
+  zero.bezierCurveTo(-0.17, -0.39, -0.23, -0.5, -0.36, -0.5);
+  const hole = new THREE.Path();
+  hole.moveTo(-0.36, -0.385);
+  hole.bezierCurveTo(-0.31, -0.385, -0.30, -0.33, -0.30, -0.23);
+  hole.lineTo(-0.30, 0.23);
+  hole.bezierCurveTo(-0.30, 0.33, -0.31, 0.385, -0.36, 0.385);
+  hole.bezierCurveTo(-0.41, 0.385, -0.42, 0.33, -0.42, 0.23);
+  hole.lineTo(-0.42, -0.23);
+  hole.bezierCurveTo(-0.42, -0.33, -0.41, -0.385, -0.36, -0.385);
+  zero.holes.push(hole);
+  const one = new THREE.Shape();
+  one.moveTo(-0.06, 0.27);
+  one.quadraticCurveTo(0.10, 0.32, 0.19, 0.49);
+  one.lineTo(0.32, 0.49);
+  one.lineTo(0.32, -0.49);
+  one.lineTo(0.19, -0.49);
+  one.lineTo(0.19, 0.30);
+  one.quadraticCurveTo(0.07, 0.20, -0.06, 0.16);
+  one.closePath();
+  return [zero, one];
+}
+
 export function createDreamzoneNumber(element) {
-  const text = element.querySelector('[data-number-text]');
+  const text = element?.querySelector('[data-number-text]');
   if (!text) return { setAngle() {}, dispose() {} };
 
   let disposed = false;
-  let renderer, texture, geometry, material, observer, canvas, mesh, scene, camera;
-  let angle = 0;
+  let renderer, geometry, front, sides, observer, canvas, mesh, scene, camera;
   let ready = false;
+  let angle = 0;
   const showText = () => {
     text.style.visibility = '';
     if (canvas) canvas.style.visibility = 'hidden';
   };
   const render = () => {
     if (!ready || disposed) return;
-    // At rest, use the original typography, not a rasterised approximation.
-    if (Math.abs(angle) < 0.012) {
-      showText();
-      return;
-    }
     try {
       mesh.rotation.y = angle;
       renderer.render(scene, camera);
@@ -33,9 +58,9 @@ export function createDreamzoneNumber(element) {
     ready = false;
     showText();
     observer?.disconnect();
-    texture?.dispose();
     geometry?.dispose();
-    material?.dispose();
+    front?.dispose();
+    sides?.dispose();
     renderer?.dispose();
     canvas?.remove();
   };
@@ -43,9 +68,7 @@ export function createDreamzoneNumber(element) {
   async function init() {
     try {
       const THREE = await import('three');
-      const computed = getComputedStyle(element);
-      const font = [computed.fontWeight, computed.fontSize, computed.fontFamily].join(' ');
-      await document.fonts.load(font, text.textContent);
+      await document.fonts.ready;
       if (disposed) return;
 
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -61,56 +84,59 @@ export function createDreamzoneNumber(element) {
         showText();
       });
       scene = new THREE.Scene();
-      camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 2000);
-      camera.position.z = 1000;
-      material = new THREE.MeshBasicMaterial({
-        transparent: true,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        toneMapped: false,
+      camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
+      camera.position.z = 10;
+
+      // A real mesh with a hollow zero, front/back caps and continuous sidewalls.
+      geometry = new THREE.ExtrudeGeometry(numeralShapes(THREE), {
+        depth: 0.16,
+        bevelEnabled: true,
+        bevelSize: 0.006,
+        bevelThickness: 0.006,
+        bevelSegments: 2,
+        curveSegments: 24,
+        steps: 1,
       });
-      geometry = new THREE.PlaneGeometry(1, 1);
-      mesh = new THREE.Mesh(geometry, material);
+      geometry.center();
+      geometry.computeBoundingBox();
+      const bounds = geometry.boundingBox.getSize(new THREE.Vector3());
+      const color = getComputedStyle(element).color;
+      front = new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0 });
+      sides = new THREE.MeshStandardMaterial({ color: '#cf370b', roughness: 0.92, metalness: 0 });
+      mesh = new THREE.Mesh(geometry, [front, sides]);
       scene.add(mesh);
+      scene.add(new THREE.HemisphereLight(0xfff4e8, 0x9a5030, 2.0));
+      const key = new THREE.DirectionalLight(0xfff9f0, 2.0);
+      key.position.set(-3, 4, 5);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.65);
+      fill.position.set(4, 0, -4);
+      scene.add(fill);
 
       const resize = () => {
         if (disposed) return;
         const width = element.offsetWidth;
         const height = element.offsetHeight;
         if (!width || !height) return;
-        const style = getComputedStyle(element);
-        const pad = Math.ceil(parseFloat(style.fontSize) * 0.22);
+        const pad = Math.ceil(Math.max(width, height) * 0.16);
         const w = width + pad * 2;
         const h = height + pad * 2;
-        const bitmap = document.createElement('canvas');
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        bitmap.width = Math.ceil(w * dpr);
-        bitmap.height = Math.ceil(h * dpr);
-        const ctx = bitmap.getContext('2d');
-        if (!ctx) return;
-        ctx.scale(dpr, dpr);
-        ctx.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
-        ctx.fillStyle = style.color;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
-        if ('letterSpacing' in ctx) ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
-        const metrics = ctx.measureText(text.textContent);
-        const ascent = metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent;
-        const descent = metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent;
-        ctx.fillText(text.textContent, w / 2, h / 2 + (ascent - descent) / 2);
-        texture?.dispose();
-        texture = new THREE.CanvasTexture(bitmap);
-        texture.colorSpace = THREE.SRGBColorSpace;
-        material.map = texture;
-        material.needsUpdate = true;
-        mesh.scale.set(w, h, 1);
+        const scaleX = width / bounds.x;
+        const scaleY = height / bounds.y;
+        mesh.scale.set(scaleX, scaleY, scaleY);
+        // World units use CSS pixels, with enough depth clearance for the full turn.
         camera.left = -w / 2;
         camera.right = w / 2;
         camera.top = h / 2;
         camera.bottom = -h / 2;
+        camera.position.z = Math.max(w, h) * 2;
+        camera.far = camera.position.z * 3;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
-        Object.assign(canvas.style, { left: -pad + 'px', top: -pad + 'px', width: w + 'px', height: h + 'px' });
+        Object.assign(canvas.style, {
+          left: -pad + 'px', top: -pad + 'px',
+          width: w + 'px', height: h + 'px',
+        });
         ready = true;
         render();
       };
