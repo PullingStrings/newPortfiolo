@@ -185,7 +185,7 @@ function dreamzoneMotion({
     : q(selector('project-row__pin'))[0];
   const origin = '58% 46%';
   const artworkNumber = createDreamzoneNumber(number[0]);
-  const turn = { angle: Math.PI * 0.36 };
+  const turn = { angle: 0 };
   artworkNumber.setAngle(turn.angle);
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
@@ -235,11 +235,11 @@ function dreamzoneMotion({
       0.6,
     )
     .to(turn, {
-      angle: 0,
-      duration: 0.3,
-      ease: 'power2.inOut',
+      angle: -Math.PI * 2,
+      duration: 0.82,
+      ease: 'none',
       onUpdate: () => artworkNumber.setAngle(turn.angle),
-    }, 0.6);
+    }, 0.08);
 
   return () => {
     tl.kill();
