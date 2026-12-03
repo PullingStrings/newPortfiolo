@@ -64,17 +64,17 @@
 }
 
 .project-row--dreamzone .project-row__media-reveal > img {
-  object-position: 50% 40%;
-  filter: saturate(1.06) contrast(1.04);
+  object-position: center;
+  filter: none;
 }
 
 .project-row--finance .project-row__media-reveal > img {
-  object-position: 50% 18%;
+  object-position: center;
 }
 
 .project-row--contact .project-row__media-reveal > img {
-  object-position: 50% 28%;
-  transform: scale(1.13);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--repair .project-row__media-reveal {
@@ -86,7 +86,7 @@
 
 .project-row--repair .project-row__media-reveal > img {
   object-fit: cover;
-  object-position: 55% 50%;
+  object-position: center;
 }
 
 .project-row--repair .project-row__motion-ghost {
@@ -134,15 +134,15 @@
 }
 
 .project-row--canonical.project-row--contact .project-row__media-reveal > img {
-  object-position: 50% 23%;
-  transform: scale(1.38);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--canonical.project-row--dreamzone
   .project-row__media-reveal
   > img {
-  object-position: 50% 28%;
-  transform: scale(1.22);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--canonical.project-row--repair .project-row__media-reveal {
@@ -251,14 +251,14 @@
   .project-row--canonical.project-row--contact
     .project-row__media-reveal
     > img {
-    transform: scale(1.82);
-    object-position: 50% 26%;
+    transform: none;
+    object-position: center;
   }
   .project-row--canonical.project-row--dreamzone
     .project-row__media-reveal
     > img {
-    transform: scale(1.48);
-    object-position: 50% 30%;
+    transform: none;
+    object-position: center;
   }
 }
 
@@ -440,5 +440,29 @@
 
   .project-row--canonical.project-row--repair .project-row__motion-ghost {
     display: none;
+  }
+}
+
+/* Featured artwork calibration: preserve the complete print composition. */
+.project-row--canonical .project-row__media-reveal {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.project-row--canonical .project-row__media-reveal > img {
+  object-fit: contain;
+}
+@media (max-width: 900px), (max-height: 719px) {
+  .project-row--canonical .project-row__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .project-row--canonical .project-row__stage {
+    min-height: 0;
+    aspect-ratio: 1.35 / 1;
+  }
+  .project-row--canonical .project-row__pin {
+    min-height: 0;
   }
 }

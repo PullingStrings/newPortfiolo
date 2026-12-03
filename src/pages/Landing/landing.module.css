@@ -273,22 +273,10 @@
   aspect-ratio: 16 / 10;
   background: #050505;
 }
-.project-row--dreamzone .project-row__media::after {
-  content: 'DREAMZONE';
-  position: absolute;
-  right: -2%;
-  top: 7%;
-  z-index: 2;
-  font-family: var(--loud);
-  font-size: clamp(82px, 12vw, 178px);
-  line-height: 0.75;
-  color: rgba(255, 255, 255, 0.12);
-  letter-spacing: 0.01em;
-  pointer-events: none;
-}
+
 .project-row--dreamzone .project-row__media img {
   object-position: 50% 40%;
-  filter: saturate(1.06) contrast(1.04);
+  filter: none;
 }
 .project-row--dreamzone .project-row__number {
   z-index: 3;
@@ -302,7 +290,7 @@
   color: var(--ink);
 }
 
-/* 02 / Finance: document-first treatment. The UI stays legible and truthful. */
+/* 02 / Finance: measured editorial treatment. */
 .project-row--finance .project-row__media {
   margin-top: clamp(54px, 8vw, 108px);
   background: #f8f7f3;
@@ -324,7 +312,7 @@
   color: var(--ink);
 }
 
-/* 03 / Contact: quiet source, stronger editorial intervention. */
+/* 03 / Contact: editorial artwork with optional type interruption. */
 .project-row--contact .project-row__media {
   margin-top: clamp(32px, 6vw, 82px);
   aspect-ratio: 16 / 10;
@@ -332,7 +320,7 @@
 }
 .project-row--contact .project-row__media img {
   object-position: 50% 28%;
-  transform: scale(1.13);
+  transform: none;
 }
 .project-row--contact .project-row__number {
   z-index: 3;
@@ -551,7 +539,7 @@
 }
 
 .project-row--campaign .project-row__media {
-  background: #111;
+  background: transparent;
   color: var(--paper);
 }
 
@@ -771,11 +759,7 @@
   .project-row--contact .project-row__number {
     transform: none;
   }
-  .project-row--dreamzone .project-row__media::after {
-    font-size: 80px;
-    right: -5%;
-    top: 6%;
-  }
+
   .project-row__interruption {
     width: 42%;
     right: 0;
