@@ -858,3 +858,64 @@
     padding-left: 56px;
   }
 }
+
+/* Living Typography / tactile gallery study.
+ * Keep the material behind the live, selectable type; no screenshot; only the relief moves.
+ * Full-bleed surface inside the existing clipped homepage shell.
+ */
+.hero-v2 {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-v2::before,
+.hero-v2::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-v2::before {
+  background:
+    url('/textures/hero-relief.svg') center / cover no-repeat,
+    radial-gradient(ellipse at 78% 36%, #faf7ef 0%, transparent 70%),
+    var(--paper);
+}
+
+.hero-v2::after {
+  background: url('/textures/paper-grain.svg') repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+
+@media (max-width: 760px) {
+  .hero-v2::before {
+    background-size: auto 100%, auto, auto;
+    background-position: 64% center, center, center;
+  }
+
+  .hero-v2::after {
+    opacity: 0.17;
+  }
+}
+
+/* Keep the static relief for reduced-motion users, including narrow screens. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2::before {
+    background-image:
+      url('/textures/hero-relief-static.svg'),
+      radial-gradient(ellipse at 78% 36%, #faf7ef 0%, transparent 70%);
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-v2::before,
+  .hero-v2::after {
+    display: none;
+  }
+}
