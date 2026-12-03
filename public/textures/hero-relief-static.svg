@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="edge" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.9"/>
+    </filter>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset=".38" stop-color="white" stop-opacity="0"/>
+      <stop offset=".7" stop-color="white" stop-opacity=".92"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="relief"><rect width="1600" height="960" fill="url(#fade)"/></mask>
+    <path id="ridge1" d="M 440 575 C 620 520 735 490 835 380 S 990 175 1120 122 S 1260 48 1310 -30"/>
+    <path id="ridge2" d="M 665 740 C 820 635 905 535 1050 542 S 1210 476 1258 391 S 1430 306 1650 247"/>
+    <path id="ridge3" d="M 770 838 C 945 678 1040 736 1140 725 S 1300 625 1340 555 S 1500 454 1650 410"/>
+  </defs>
+  <g mask="url(#relief)" fill="none" stroke-linecap="round">
+    <g stroke="#80725b" stroke-opacity=".21" stroke-width="9" transform="translate(2 5)" filter="url(#shadow)">
+      <use href="#ridge1"/><use href="#ridge2"/><use href="#ridge3"/>
+    </g>
+    <g stroke="#a79a82" stroke-opacity=".15" stroke-width="2.6" transform="translate(1 2)" filter="url(#edge)">
+      <use href="#ridge1"/><use href="#ridge2"/><use href="#ridge3"/>
+    </g>
+    <g stroke="#fffdf6" stroke-opacity=".86" stroke-width="2.2" transform="translate(-1 -1)" filter="url(#edge)">
+      <use href="#ridge1"/><use href="#ridge2"/><use href="#ridge3"/>
+    </g>
+  </g>
+</svg>

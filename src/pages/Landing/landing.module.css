@@ -860,7 +860,7 @@
 }
 
 /* Living Typography / tactile gallery study.
- * Keep the material behind the live, selectable type; no screenshot or motion.
+ * Keep the material behind the live, selectable type; no screenshot; only the relief moves.
  * Full-bleed surface inside the existing clipped homepage shell.
  */
 .hero-v2 {
@@ -901,6 +901,15 @@
 
   .hero-v2::after {
     opacity: 0.17;
+  }
+}
+
+/* Keep the static relief for reduced-motion users, including narrow screens. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2::before {
+    background-image:
+      url('/textures/hero-relief-static.svg'),
+      radial-gradient(ellipse at 78% 36%, #faf7ef 0%, transparent 70%);
   }
 }
 
