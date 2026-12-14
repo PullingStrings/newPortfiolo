@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
 import { featuredProjectsById } from '@/data/homepage';
 import { createClassNames } from '@/utils/cssModules';
+import { Link } from 'react-router-dom';
 import styles from './case-studies.module.css';
 
 const css = createClassNames(styles);
@@ -59,10 +59,10 @@ export default function CaseStudies() {
         <Link className={css('dz-index__item')} to={finance.caseStudyPath}>
           <span className={css('dz-index__number')}>{finance.index}</span>
           <img
-            src="/projects/offers-finance/vw-offers-model-selection-2026-11-10.png"
-            alt="Volkswagen Offers & Finance model-selection interface"
-            width="960"
-            height="546"
+            src={finance.media.src}
+            alt={finance.media.alt}
+            width={finance.media.width}
+            height={finance.media.height}
             loading="lazy"
           />
           <span className={css('dz-index__copy')}>
@@ -80,9 +80,9 @@ export default function CaseStudies() {
           <span className={css('dz-index__number')}>{contact.index}</span>
           <img
             src={contact.media.src}
-            alt="Samsung Contact customer-facing contact tiles"
-            width="960"
-            height="546"
+            alt={contact.media.alt}
+            width={contact.media.width}
+            height={contact.media.height}
             loading="lazy"
           />
           <span className={css('dz-index__copy')}>
@@ -100,9 +100,9 @@ export default function CaseStudies() {
           <span className={css('dz-index__number')}>{repair.index}</span>
           <img
             src={repair.media.src}
-            alt="Samsung Repair location and booking map"
-            width="960"
-            height="546"
+            alt={repair.media.alt}
+            width={repair.media.width}
+            height={repair.media.height}
             loading="lazy"
           />
           <span className={css('dz-index__copy')}>

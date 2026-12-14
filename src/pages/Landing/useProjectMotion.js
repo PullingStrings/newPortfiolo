@@ -44,21 +44,23 @@ function repairMotion({
   accent,
   secondary,
 }) {
-  // Repair V2: reveal the vendor map, hold, uncover a small supporting screen,
-  // then bring 04 into its final place. Screenshots never translate or bounce.
+  // Repair V2: reveal the artwork, hold, optionally uncover supporting media,
+  // then bring 04 into its final place. Artwork never translates or bounces.
   if (!conditions.desktop) return undefined;
 
   const frame = q(selector('project-row__pin'))[0];
   gsap.set(title, { yPercent: 0 });
   gsap.set(media, { x: 0, y: 0, scale: 1 });
   gsap.set(reveal, { clipPath: 'inset(0 100% 0 0)' });
-  gsap.set(secondary, {
-    x: 0,
-    y: 0,
-    rotation: 0,
-    opacity: 1,
-    clipPath: 'inset(100% 0 0 0)',
-  });
+  if (secondary.length) {
+    gsap.set(secondary, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      opacity: 1,
+      clipPath: 'inset(100% 0 0 0)',
+    });
+  }
   gsap.set(number, { x: 95, y: 0, rotation: 0, scale: 1, opacity: 0 });
   gsap.set(dot, { opacity: 0 });
   gsap.set(accent, { opacity: 0 });
@@ -85,18 +87,15 @@ function repairMotion({
       ease: 'power2.inOut',
     },
     0.07,
-  )
-    // Hold the map before bringing in the supporting repair-options screen.
-    .to(
-      secondary,
-      {
-        clipPath: 'inset(0% 0 0 0)',
-        duration: 0.2,
-        ease: 'power2.inOut',
-      },
-      0.49,
-    )
-    .to(
+  );
+  if (secondary.length) {
+    tl.to(secondary, {
+      clipPath: 'inset(0% 0 0 0)',
+      duration: 0.2,
+      ease: 'power2.inOut',
+    }, 0.49);
+  }
+  tl.to(
       number,
       {
         x: 0,
@@ -104,7 +103,7 @@ function repairMotion({
         duration: 0.21,
         ease: 'power2.out',
       },
-      0.74,
+      secondary.length ? 0.74 : 0.62,
     );
 
   return () => tl.kill();
@@ -123,7 +122,7 @@ function financeMotion({
   accent,
 }) {
   // Finance V1: left-to-right rectangular wipe, deliberate hold, one-way 02 entrance.
-  // The interface never translates or bounces; motion is only in the mask and number.
+  // The artwork never translates or bounces; motion is only in the mask and number.
   if (!conditions.desktop) return undefined;
 
   const frame = q(selector('project-row__pin'))[0];
@@ -157,7 +156,7 @@ function financeMotion({
     },
     0.08,
   )
-    // 0.52–0.62: pause with the complete product interface visible.
+    // 0.52–0.62: pause with the complete artwork visible.
     .to(number, { x: 0, duration: 0.3, ease: 'power2.out' }, 0.62);
 
   return () => tl.kill();
@@ -246,7 +245,7 @@ function contactMotion({
   accent,
   interruption,
 }) {
-  // Approved 03 motion study: signal → circular reveal → type interruption → editorial resolve.
+  // Approved 03 motion study: signal → circular reveal → optional type interruption → editorial resolve.
   // Isolated from the reusable quiet/loud archetypes until the motion is visually approved.
   const frame = q(selector('project-row__pin'))[0];
   const circleOrigin = '28% 52%';
@@ -276,7 +275,9 @@ function contactMotion({
     scale: 0.4,
     opacity: 0,
   });
-  gsap.set(interruption, { x: 0, y: 35, rotation: 0, opacity: 0 });
+  if (interruption.length) {
+    gsap.set(interruption, { x: 0, y: 35, rotation: 0, opacity: 0 });
+  }
   gsap.set(accent, { scaleY: 0, transformOrigin: 'bottom' });
 
   tl.to(title, { yPercent: 0, duration: 0.12 }, 0)
@@ -304,10 +305,12 @@ function contactMotion({
     )
     .to(number, { x: -30, y: 0, duration: 0.52 }, 0.18)
     .to(media, { y: -12, duration: 0.43 }, 0.2)
-    .to(interruption, { y: 0, opacity: 1, duration: 0.2 }, 0.59)
     .to(accent, { scaleY: 1, duration: 0.15 }, 0.62)
     .to(media, { x: 0, y: 0, scale: 1, duration: 0.18 }, 0.82)
     .to(number, { x: 0, y: 0, duration: 0.18 }, 0.82);
+  if (interruption.length) {
+    tl.to(interruption, { y: 0, opacity: 1, duration: 0.2 }, 0.59);
+  }
 
   return () => tl.kill();
 }

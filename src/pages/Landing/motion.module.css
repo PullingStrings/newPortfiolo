@@ -64,17 +64,17 @@
 }
 
 .project-row--dreamzone .project-row__media-reveal > img {
-  object-position: 50% 40%;
-  filter: saturate(1.06) contrast(1.04);
+  object-position: center;
+  filter: none;
 }
 
 .project-row--finance .project-row__media-reveal > img {
-  object-position: 50% 18%;
+  object-position: center;
 }
 
 .project-row--contact .project-row__media-reveal > img {
-  object-position: 50% 28%;
-  transform: scale(1.13);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--repair .project-row__media-reveal {
@@ -86,7 +86,7 @@
 
 .project-row--repair .project-row__media-reveal > img {
   object-fit: cover;
-  object-position: 55% 50%;
+  object-position: center;
 }
 
 .project-row--repair .project-row__motion-ghost {
@@ -134,15 +134,15 @@
 }
 
 .project-row--canonical.project-row--contact .project-row__media-reveal > img {
-  object-position: 50% 23%;
-  transform: scale(1.38);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--canonical.project-row--dreamzone
   .project-row__media-reveal
   > img {
-  object-position: 50% 28%;
-  transform: scale(1.22);
+  object-position: center;
+  transform: none;
 }
 
 .project-row--canonical.project-row--repair .project-row__media-reveal {
@@ -251,14 +251,14 @@
   .project-row--canonical.project-row--contact
     .project-row__media-reveal
     > img {
-    transform: scale(1.82);
-    object-position: 50% 26%;
+    transform: none;
+    object-position: center;
   }
   .project-row--canonical.project-row--dreamzone
     .project-row__media-reveal
     > img {
-    transform: scale(1.48);
-    object-position: 50% 30%;
+    transform: none;
+    object-position: center;
   }
 }
 
@@ -402,15 +402,15 @@
   }
 }
 
-/* Repair 04 / V2: one dominant map with a smaller supporting repair-options detail. */
+/* Repair 04: artwork in front, oversized number behind, metadata outside the stage. */
 @media (min-width: 901px) and (min-height: 720px) {
   .project-row--canonical.project-row--repair .project-row__media {
-    left: 15%;
+    left: 4%;
     right: auto;
-    top: 6%;
-    width: 80%;
-    height: 84%;
-    z-index: 2;
+    top: 12%;
+    width: 76%;
+    height: 82%;
+    z-index: 3;
   }
 
   .project-row--canonical.project-row--repair .project-row__secondary-media {
@@ -431,14 +431,73 @@
 
   .project-row--canonical.project-row--repair .project-row__number {
     left: auto;
-    right: -1%;
-    top: auto;
-    bottom: -1%;
-    z-index: 3;
+    right: 2%;
+    top: 4%;
+    bottom: auto;
+    z-index: 1;
+    font-size: clamp(180px, min(32vw, 48vh), 480px);
     text-align: right;
   }
 
   .project-row--canonical.project-row--repair .project-row__motion-ghost {
     display: none;
+  }
+}
+
+/* Featured artwork calibration: preserve the complete print composition. */
+.project-row--canonical .project-row__media-reveal {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.project-row--canonical .project-row__media-reveal > img {
+  object-fit: contain;
+}
+@media (max-width: 900px), (max-height: 719px) {
+  .project-row--canonical .project-row__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .project-row--canonical .project-row__stage {
+    min-height: 0;
+    aspect-ratio: 1.35 / 1;
+  }
+  .project-row--canonical .project-row__pin {
+    min-height: 0;
+  }
+}
+
+/* Contain Repair's animated number without clipping any other project. */
+.project-row--canonical.project-row--repair .project-row__stage {
+  isolation: isolate;
+  overflow: clip;
+}
+
+.project-row--canonical.project-row--repair .project-row__number {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.project-row--canonical.project-row--repair .project-row__media {
+  z-index: 3;
+}
+
+@media (max-width: 900px), (max-height: 719px) {
+  .project-row--canonical.project-row--repair .project-row__number {
+    top: 2%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    font-size: clamp(120px, 36vw, 300px);
+    text-align: right;
+  }
+
+  .project-row--canonical.project-row--repair .project-row__media {
+    top: 22%;
+    left: 2%;
+    right: auto;
+    width: 86%;
+    height: auto;
   }
 }

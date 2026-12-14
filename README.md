@@ -33,7 +33,7 @@ All site content is maintained in this repository; there is no CMS.
 - Archive entries: `shipped` in `src/data/homepage.js`.
 - Images and videos: `public/`, including `public/projects/` for project media.
 
-Keep existing `className` and `motion` values when editing featured-project records. Reference public assets with root-relative paths such as `/projects/dreamzone/cover.png`.
+Keep existing `className` and `motion` values when editing featured-project records. Reference public assets with root-relative paths such as `/projects/dreamzone/dreamzone.webp`.
 
 ## Local development
 

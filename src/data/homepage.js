@@ -27,18 +27,18 @@ export const projects = [
       mirror: true,
       canonical: true,
       intensity: 1,
+      end: 1300,
       completeFrame: true,
       study: 'dreamzone-v2',
     },
     media: {
-      src: '/projects/dreamzone/cover.png',
+      src: '/projects/dreamzone/dreamzone.webp',
       alt:
-        'A montage of Volkswagen Dreamzone experiences for ' +
-        'ID. Cross, ID. Polo and GTI 50',
+        'Editorial illustration of three Volkswagen cars with diagonal racing graphics',
       label: 'GTI 50 / DREAMZONE',
       loading: 'eager',
-      width: 1397,
-      height: 785,
+      width: 820,
+      height: 454,
     },
   },
   {
@@ -64,16 +64,16 @@ export const projects = [
       mirror: true,
       canonical: true,
       intensity: 1,
-      end: 1600,
+      end: 1100,
       study: 'finance-v1',
     },
     media: {
-      src: '/projects/offers-finance/cover.png',
-      alt: 'Volkswagen New Car Finance Offers model-selection journey',
+      src: '/projects/offers-finance/offers-finance.webp',
+      alt: 'Editorial illustration of a Volkswagen beside vehicle, percentage and calendar symbols',
       label: 'OFFERS / FINANCE / COMPARE',
       loading: 'lazy',
-      width: 3338,
-      height: 1996,
+      width: 819,
+      height: 454,
     },
   },
   {
@@ -89,24 +89,24 @@ export const projects = [
     meta: ['AEM', 'Sprinklr', 'Data-driven UI', 'CMP / analytics'],
     className: 'project-row--contact',
     accent: 'Help, made clear.',
-    interruption: ['HELP', 'MADE', 'CLEAR.'],
+    // Trial: the illustration supplies the expressive layer.
+    interruption: null,
     motion: {
       archetype: 'quiet',
       mirror: false,
       canonical: true,
       intensity: 1,
-      end: 1800,
+      end: 1400,
       study: 'contact',
     },
     media: {
-      src: '/contact-us.png',
+      src: '/projects/samsung-contact/samsung-contact.webp',
       alt:
-        'Samsung Contact Us support journey with product ' +
-        'and contact option tiles',
+        'Editorial illustration of a Samsung smartphone and a speech bubble',
       label: 'CONTACT / SUPPORT / SPRINKLR',
       loading: 'lazy',
-      width: 1600,
-      height: 900,
+      width: 820,
+      height: 454,
     },
   },
   {
@@ -132,26 +132,17 @@ export const projects = [
       mirror: true,
       canonical: true,
       intensity: 1,
-      end: 1700,
+      end: 1100,
       study: 'repair-v2',
     },
     media: {
-      src: '/projects/samsung-repair/vendor-map.png',
+      src: '/projects/samsung-repair/samsung-repair.webp',
       alt:
-        'Samsung repair booking map showing nearby repair ' +
-        'vendors and booking availability',
+        'Editorial illustration of an opened smartphone, repair tools and an appointment calendar',
       label: 'VENDOR / AVAILABILITY / BOOKING',
       loading: 'lazy',
-      width: 1536,
-      height: 1024,
-    },
-    secondaryMedia: {
-      src: '/projects/samsung-repair/repair-options.png',
-      alt:
-        'Samsung repair journey showing in-home repair ' +
-        'and trade-up options',
-      width: 1240,
-      height: 1240,
+      width: 819,
+      height: 454,
     },
   },
 ];
