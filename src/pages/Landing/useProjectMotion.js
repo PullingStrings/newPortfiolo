@@ -162,73 +162,28 @@ function financeMotion({
   return () => tl.kill();
 }
 
-function dreamzoneMotion({
-  root,
-  motion,
-  conditions,
-  q,
-  number,
-  media,
-  reveal,
-  title,
-  dot,
-  accent,
-}) {
-  // Dreamzone V2: reveal → hold → one-way number entrance.
-  // Keep campaign artwork stationary: no translation, scale animation or bounce.
-  if (!conditions.desktop) return undefined;
+function dreamzoneMotion({ q, number, dot, accent }) {
+  const stage = q(selector('project-row__stage'))[0];
+  const offscreenX = () =>
+    document.documentElement.clientWidth -
+    stage.getBoundingClientRect().left -
+    number[0].offsetLeft;
 
-  const frame = motion.completeFrame
-    ? root
-    : q(selector('project-row__pin'))[0];
-  const origin = '58% 46%';
+  gsap.set([...dot, ...accent], { opacity: 0 });
+
   const tl = gsap.timeline({
-    defaults: { ease: 'none' },
+    defaults: { ease: 'power1.inOut' },
     scrollTrigger: {
-      trigger: root,
-      start: 'top top+=8%',
-      end: `+=${motion.end ?? 1500}`,
-      scrub: 1.1,
-      pin: frame,
-      pinSpacing: true,
-      anticipatePin: 1,
+      trigger: stage,
+      start: 'top 95%',
+      end: 'bottom 5%',
+      scrub: true,
       invalidateOnRefresh: true,
     },
   });
 
-  // Explicit end positions make backward scroll deterministic.
-  gsap.set(title, { yPercent: 0 });
-  gsap.set(media, { x: 0, y: 0, scale: 1 });
-  gsap.set(reveal, { clipPath: `circle(0% at ${origin})` });
-  gsap.set(number, {
-    x: -115,
-    y: 0,
-    rotation: 0,
-    scale: 1,
-    opacity: 1,
-  });
-  gsap.set(dot, { opacity: 0 });
-  gsap.set(accent, { opacity: 0 });
-
-  tl.to(
-    reveal,
-    {
-      clipPath: `circle(150% at ${origin})`,
-      duration: 0.45,
-      ease: 'power2.inOut',
-    },
-    0.08,
-  )
-    // 0.53–0.60: hold on the fully revealed campaign artwork.
-    .to(
-      number,
-      {
-        x: 0,
-        duration: 0.3,
-        ease: 'power2.out',
-      },
-      0.6,
-    );
+  tl.fromTo(number, { x: offscreenX }, { x: 0, duration: 0.32 })
+    .to(number, { x: offscreenX, duration: 0.32 }, 0.68);
 
   return () => tl.kill();
 }
@@ -729,6 +684,7 @@ export function useProjectMotion(rootRef, motion) {
         if (conditions.reduce) return undefined;
         if (
           conditions.compact &&
+          motion.study !== 'dreamzone-v2' &&
           motion.canonical &&
           motion.playback !== 'autoplay-hold'
         ) {
